@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FragPro — Getting started &amp; file guide</title>
+<style>
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f5f8;
+  color: #26222c;
+  font:
+    16px/1.65 system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.page {
+  max-width: 920px;
+  margin: 28px auto;
+  padding: 40px 48px;
+  background: white;
+  border-top: 5px solid #7b2c91;
+}
+
+h1 {
+  font-size: 34px;
+  color: #7b2c91;
+  line-height: 1.2;
+  margin: 8px 0 16px;
+}
+
+h2 {
+  font-size: 21px;
+  margin: 25px 0 8px;
+}
+
+h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+p {
+  margin: 8px 0 14px;
+}
+
+li {
+  margin: 9px 0;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #645d6c;
+}
+
+a {
+  color: #087d96;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+code {
+  font-size: 13px;
+  background: #f4f0f6;
+  padding: 2px 5px;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  background: #f4f0f6;
+  padding: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  padding: 0;
+}
+
+.note {
+  border-left: 3px solid #00a6c8;
+  background: #f1fafc;
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e6e2e9;
+  padding: 10px 8px;
+}
+
+th {
+  color: #51405e;
+  background: #faf8fc;
+}
+
+td:first-child {
+  width: 34%;
+}
+
+.footer {
+  margin-top: 28px;
+  border-top: 1px solid #ddd;
+  padding-top: 14px;
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .page {
+    padding: 24px 18px;
+    margin: 12px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  td:first-child {
+    width: 40%;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .page {
+    margin: 0;
+    max-width: none;
+    padding: 10mm;
+    break-before: page;
+    border-top: 0;
+  }
+
+  .page:first-child {
+    break-before: auto;
+  }
+
+  nav {
+    display: none;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<section class="page" id="start">
+<div class="eyebrow">Page 1 · Getting started</div>
+<h1>FragPro</h1>
+<p>Predict and review PROTAC decompositions on your own computer.</p>
+<nav><a href="#start">Getting started</a><a href="#files">Page 2: What is in this download?</a></nav>
+<h2>1. Extract and prepare</h2>
+<p>Extract the ZIP and keep the entire <strong>FragPro_Review</strong> folder together. On Windows, choose <strong>Extract All</strong>. Choose a location where you can save files, and avoid moving or renaming the folder after setup.</p>
+<p>A ZIP downloaded with GitHub’s <strong>Code → Download ZIP</strong> button extracts to a folder named after the repository and branch, for example <code>FragPro_Review-main</code>. Rename it to <code>FragPro_Review</code> before the first launch, or use its actual name in the commands below.</p>
+<p>If you do not already have Miniconda or Anaconda, install <a href="https://www.anaconda.com/docs/getting-started/miniconda/install">Miniconda</a> for your operating system in its default installation location. On Linux, use the Linux installer for your processor. This is a one-time requirement.</p>
+<h2>2. Open FragPro</h2>
+<h3>For Mac</h3>
+<p>Open <strong>Terminal</strong>, paste the appropriate command below, and press Return.</p>
+<p><strong>The command depends on where you placed the extracted folder and what it is named.</strong> This example works only if the folder is named <code>FragPro_Review</code> and is directly inside your Downloads folder:</p>
+<pre><code>bash "$HOME/Downloads/FragPro_Review/Start_FragPro_Mac.command"</code></pre>
+<p>For example, if the folder is directly on your Desktop, use:</p>
+<pre><code>bash "$HOME/Desktop/FragPro_Review/Start_FragPro_Mac.command"</code></pre>
+<p>To avoid typing the path, type <code>bash</code> followed by a space, drag <code>Start_FragPro_Mac.command</code> from Finder into the Terminal window, and press Return.</p>
+<h3>For Windows</h3>
+<p>Double-click <code>Start_FragPro_Windows.bat</code> inside the extracted folder.</p>
+<h3>For Linux</h3>
+<p>On a Linux desktop, open the extracted <code>FragPro_Review</code> folder in your file manager, choose <strong>Open in Terminal</strong>, and run:</p>
+<pre><code>bash ./Start_FragPro_Linux.sh</code></pre>
+<p>Or, from any Terminal, if you extracted the folder directly into Downloads:</p>
+<pre><code>bash "$HOME/Downloads/FragPro_Review/Start_FragPro_Linux.sh"</code></pre>
+<p>If your folder is elsewhere or has a different name, use its actual path. Use a folder on your local drive where you can save files.</p>
+<div class="note">The first launch downloads a separate Python environment and the packages needed to run FragPro. This can take several minutes and requires internet. Later launches reuse that environment. Leave the Terminal or command window open while using the app. FragPro opens in your browser; if it does not, open the local URL printed in the window.</div>
+<h2>3. Load and review your CSV</h2>
+<ol>
+<li>Click <strong>Load model</strong>.</li>
+<li>Upload a CSV or enter its local file path. If exactly one column is named <code>SMILES</code> (any capitalization), FragPro selects it and starts predicting automatically once the model is loaded.</li>
+<li>If your column has another name, or to use a different column, select it and click <strong>Start / resume this CSV</strong>. The current page of 10 is prepared first. You can review any completed row while the rest of the CSV is predicted in the background. Background prediction does not approve rows.</li>
+<li>Click a ranked alternative to enlarge it and save that selection. To choose your own boundaries, click <strong>Choose bonds manually</strong>, then select the warhead–linker bond followed by the linker–E3 bond in the large drawing.</li>
+<li><strong>Approve page &amp; next 10</strong> approves the current page and advances. <strong>Approve all selections</strong> keeps your saved selections, uses rank 1 for rows you have not reviewed, and finishes predicting and approving the remaining valid rows. The counter shows approved and processed rows separately; invalid rows are processed but cannot be approved.</li>
+<li>Click <strong>Download approved CSV</strong> to export the approved decompositions.</li>
+</ol>
+<h2>Your work is saved as you go</h2>
+<p>Each finished row is saved immediately in the <code>reviews</code> folder, along with its recommendations. Your selections, notes and approvals are also saved there, next to a copy of your input CSV. Changing a selection makes that row require approval again.</p>
+<p>Each new row is calculated independently, even if it repeats a molecule. There is no separate prediction cache; completed rows remain in your saved session so you can revisit pages without losing your work.</p>
+<div class="note"><strong>For long runs, keep your computer awake and the app and launch window open.</strong> The model runs on your computer and cannot work while it is asleep. If the app closes, only a row that was still in progress may need to be calculated again. To stop deliberately, click <strong>Pause processing</strong> and wait for the paused message.</div>
+<p><strong>After waking:</strong> if the counter is moving, leave the run alone. If the tab disconnected or progress does not return, stop the old launch window with <strong>Control+C</strong> and launch FragPro again. Click <strong>Load model → Resume previous review</strong>. If you were approving the whole CSV, click <strong>Approve all selections</strong> again. FragPro reads saved results and skips finished work. Previously saved reviews from the older app are imported automatically the first time you reopen them; a large review can take a moment to open.</p>
+<p>Reopening the unchanged CSV with the same SMILES column and model also resumes its session. To keep a copy of your progress, stop the app first, then copy the entire <code>reviews</code> folder.</p>
+<h2>Stop or remove FragPro</h2>
+<p>To stop the app, press <strong>Control+C</strong> in its Terminal or command window. Closing the browser tab alone does not stop the local app.</p>
+<p><strong>To remove FragPro and its private environment:</strong> stop it, save any exported CSVs outside the app folder, and delete the entire <code>FragPro_Review</code> folder. This also deletes its model files and saved reviews. Back up <code>reviews</code> first if you want to retain session records.</p>
+<p>This does not uninstall Miniconda/Anaconda or remove package-manager caches stored elsewhere on your computer. To keep the app and reviews but remove only its environment, delete <code>.runtime</code> inside the app folder after stopping FragPro; a later launch will rebuild it. On Mac, Command-Shift-Period in Finder shows hidden folders such as <code>.runtime</code>.</p>
+<div class="footer"><a href="#files">Continue to page 2 → What each file does</a></div>
+</section>
+
+<section class="page" id="files">
+<div class="eyebrow">Page 2 · File guide</div>
+<h1>What is in this download?</h1>
+<p>FragPro includes the review interface, trained model files and setup scripts. The table explains their purposes so you can understand what you are running. This guide is not a security certification; use a package obtained from a trusted source.</p>
+<nav><a href="#start">← Back to getting started</a></nav>
+<h2>Files supplied with FragPro</h2>
+<table><thead><tr><th>File or folder</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>README.md</code></td><td>Overview of the project as shown on its GitHub page: what FragPro does, how to start it and what the exported columns mean.</td></tr>
+<tr><td><code>START_HERE.html</code></td><td>This guide. Opens in your browser without starting the model or installing software.</td></tr>
+<tr><td><code>Start_FragPro_Mac.command</code></td><td>Mac setup and launch script. Finds Conda, creates the app’s private Python environment if needed, and starts the launcher.</td></tr>
+<tr><td><code>Start_FragPro_Windows.bat</code></td><td>The equivalent setup and launch script for Windows.</td></tr>
+<tr><td><code>Start_FragPro_Linux.sh</code></td><td>Sets up and opens FragPro on a Linux desktop.</td></tr>
+<tr><td><code>launch.py</code></td><td>Checks that model files are present, installs the required packages when needed, and starts the local browser interface.</td></tr>
+<tr><td><code>requirements.txt</code></td><td>The list of Python packages the launcher installs, including marimo, anywidget, NumPy, RDKit and ONNX Runtime.</td></tr>
+<tr><td><code>app.py</code></td><td>The marimo entry point that opens the FragPro review interface.</td></tr>
+<tr><td><code>fragpro_app/__init__.py</code></td><td>Identifies the folder as a Python package.</td></tr>
+<tr><td><code>fragpro_app/chemistry.py</code></td><td>Reads molecular structures, generates candidate decompositions, prepares molecular features and draws molecules.</td></tr>
+<tr><td><code>fragpro_app/engine.py</code></td><td>Loads the trained ONNX models and scores candidate decompositions.</td></tr>
+<tr><td><code>fragpro_app/review.py</code></td><td>Manages input CSVs, saved review sessions and CSV exports.</td></tr>
+<tr><td><code>fragpro_app/widget.py</code></td><td>Connects interface actions to prediction and saving tasks.</td></tr>
+<tr><td><code>fragpro_app/view.js</code></td><td>Controls browser interactions, including ranked selections and clickable bonds.</td></tr>
+<tr><td><code>fragpro_app/view.css</code></td><td>Defines the interface’s layout, colors and styling.</td></tr>
+<tr><td><code>model/encoder.onnx</code></td><td>The trained GNN that converts a molecule into atom embeddings.</td></tr>
+<tr><td><code>model/classifier.onnx</code></td><td>The trained classifier that scores the candidate decompositions.</td></tr>
+<tr><td><code>model/feature_schema.json</code></td><td>Describes the molecular feature format expected by the trained model.</td></tr>
+<tr><td><code>docs/screenshot.png</code></td><td>Picture of the review screen shown in <code>README.md</code>.</td></tr>
+<tr><td><code>.gitignore</code>, <code>.gitattributes</code></td><td>Settings for the Git version-control system: they keep generated folders such as <code>.runtime</code> and <code>reviews</code> out of the repository and fix the line endings of the start scripts. FragPro itself does not read them.</td></tr>
+</tbody></table>
+<h2>Folders and files created when you run it</h2>
+<table><thead><tr><th>File or folder</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>.runtime/</code></td><td>FragPro’s private Python environment and installed packages. Hidden by default on Mac and Linux; it can occupy substantial disk space. Its contents include a small installation marker so packages are not reinstalled on every launch.</td></tr>
+<tr><td><code>reviews/&lt;session ID&gt;/input.csv</code></td><td>A saved copy of the CSV used for that review session.</td></tr>
+<tr><td><code>reviews/&lt;session ID&gt;/review.sqlite3</code></td><td>Your current review: predictions, choices, approvals, notes and page position. A temporary database journal and a small worker lock can appear alongside it while the app runs.</td></tr>
+<tr><td><code>reviews/&lt;session ID&gt;/approved_decompositions.csv</code>, <code>all_rows_with_review_status.csv</code></td><td>Copies of the CSV files you exported from that session. A new export replaces the earlier copy of the same kind.</td></tr>
+<tr><td><code>review.json</code> (older reviews only)</td><td>The original saved session. FragPro imports it into the new database without changing the original file.</td></tr>
+<tr><td><code>reviews/last_review.json</code></td><td>Remembers which session to reopen when you choose Resume previous review.</td></tr>
+<tr><td><code>__pycache__/</code></td><td>Automatically generated Python files that help code load faster. These can appear inside several code folders.</td></tr>
+<tr><td><code>__marimo__/</code> (if present)</td><td>Files generated by marimo for its notebook runtime. Your FragPro review choices are saved in <code>reviews</code>.</td></tr>
+</tbody></table>
+<h2>Where processing happens</h2>
+<p>The browser interface connects to a Python process on your own computer. FragPro’s prediction and review code processes your molecules locally; it does not send them to a remote prediction service. Saved review files contain your data, so do not include them when sharing the app with someone else.</p>
+<p>This package is not a signed Mac or Windows installer. If your institution restricts software installation, follow its IT policies. If setup fails, keep the error message and send it to the person who supplied FragPro.</p>
+<div class="footer"><a href="#start">← Back to page 1</a></div>
+</section>
+
+</body>
+</html>

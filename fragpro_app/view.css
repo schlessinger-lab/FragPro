@@ -1,0 +1,565 @@
+/* FragPro review widget.  Everything is scoped under .fragpro. */
+.fragpro {
+  color: #20222b;
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  --purple: #7b2c91;
+  --line: #e3dfe8;
+}
+
+.fragpro * {
+  box-sizing: border-box;
+}
+
+.fragpro .fp-app {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 22px 26px 40px;
+  background: white;
+}
+
+.fragpro h1,
+.fragpro h2,
+.fragpro h3,
+.fragpro h4,
+.fragpro p {
+  margin: 0;
+}
+
+.fragpro h1 {
+  font-size: 38px;
+  letter-spacing: -1.5px;
+  font-weight: 750;
+  color: #432150;
+}
+
+.fragpro h2 {
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.fragpro h3 {
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.fragpro h4 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+/* Header */
+.fragpro .fp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+}
+
+.fragpro .fp-header p {
+  color: #68707c;
+  margin-top: 2px;
+}
+
+.fragpro .fp-kicker {
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7b2c91;
+}
+
+.fragpro .fp-local {
+  background: #edf8fa;
+  color: #26717e;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Setup panel: model, CSV and SMILES column */
+.fragpro .fp-setup {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+
+.fragpro summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.fragpro .fp-model {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 13px;
+  margin-bottom: 16px;
+}
+
+.fragpro .fp-model .fp-fieldrow {
+  margin-top: 12px;
+}
+
+.fragpro input[type="text"],
+.fragpro select,
+.fragpro textarea {
+  border: 1px solid #d5d1db;
+  border-radius: 6px;
+  padding: 9px 11px;
+  background: white;
+  color: #222;
+  font: inherit;
+  min-width: 0;
+}
+
+.fragpro input:focus,
+.fragpro select:focus,
+.fragpro textarea:focus {
+  outline: 2px solid #cdb4d6;
+  outline-offset: 1px;
+}
+
+.fragpro input[type="text"] {
+  flex: 1;
+  width: 100%;
+}
+
+.fragpro .fp-fieldrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fragpro .fp-inputs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.fragpro .fp-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 0.8;
+}
+
+.fragpro input[type="file"] {
+  font-size: 12px;
+  width: 100%;
+}
+
+.fragpro input[type="file"]::file-selector-button {
+  border: 1px solid #d5d1db;
+  border-radius: 5px;
+  background: #faf9fc;
+  padding: 8px 10px;
+  margin-right: 10px;
+  color: #452452;
+  cursor: pointer;
+}
+
+.fragpro .fp-or {
+  color: #93909b;
+}
+
+.fragpro .fp-path {
+  flex: 1.2;
+}
+
+.fragpro .fp-path label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.fragpro .fp-columnrow {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 16px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.fragpro .fp-columnrow > span {
+  flex: 1;
+}
+
+.fragpro .fp-columnrow label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Buttons */
+.fragpro .fp-button {
+  border: 1px solid #d8d3de;
+  background: #fff;
+  color: #34263e;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.fragpro .fp-button:hover:not(:disabled) {
+  border-color: var(--purple);
+  background: #faf7fb;
+}
+
+.fragpro .fp-primary {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+
+.fragpro .fp-primary:hover:not(:disabled) {
+  background: #622376;
+  color: white;
+}
+
+.fragpro .fp-download {
+  border-color: #00a6c8;
+  color: #08798f;
+  background: #f3fcfd;
+}
+
+.fragpro .fp-link {
+  border-color: transparent;
+  background: transparent;
+  color: #6d3a7e;
+}
+
+.fragpro .fp-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fragpro .fp-busy .fp-button:disabled {
+  cursor: progress;
+}
+
+/* Status and progress lines */
+.fragpro .fp-statusbar {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.fragpro .fp-status {
+  color: #616774;
+}
+
+.fragpro .fp-stop {
+  background: transparent;
+  border: 0;
+  color: #963253;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.fragpro .fp-alert {
+  color: #963253;
+  background: #fff2f6;
+  border: 1px solid #eac4d1;
+  border-radius: 6px;
+  padding: 10px;
+  margin: 12px 0;
+}
+
+.fragpro .fp-error {
+  color: #a02c50;
+}
+
+/* Review summary and page navigation */
+.fragpro .fp-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0 12px;
+  gap: 12px;
+}
+
+.fragpro .fp-summary:empty {
+  display: none;
+}
+
+.fragpro .fp-counts {
+  border-radius: 6px;
+  background: #f4f0f7;
+  color: #644278;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fragpro .fp-navwrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fragpro .fp-nav,
+.fragpro .fp-export {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fragpro .fp-page {
+  color: #626373;
+  padding: 0 5px;
+  font-size: 12px;
+}
+
+.fragpro .fp-help {
+  color: #727583;
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.fragpro .fp-toolbar > .fp-help {
+  margin: 10px 0 14px;
+}
+
+/* Row cards */
+.fragpro .fp-card {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 17px 19px 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px #38284908;
+}
+
+.fragpro .fp-cardhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+}
+
+.fragpro .fp-badge {
+  border: 1px solid #e8dfec;
+  color: #766b7d;
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 11px;
+}
+
+.fragpro .fp-approved {
+  background: #eef8f3;
+  color: #28704e;
+  border-color: #d4e9de;
+}
+
+.fragpro .fp-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.fragpro .fp-left,
+.fragpro .fp-right {
+  min-width: 0;
+}
+
+.fragpro .fp-right {
+  border-left: 1px solid #eeebf1;
+  padding-left: 22px;
+}
+
+/* Molecule drawings */
+.fragpro svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.fragpro .fp-drawing {
+  width: 100%;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+}
+
+.fragpro .fp-drawing svg {
+  overflow: visible;
+}
+
+.fragpro .fp-key {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11px;
+  margin: 9px 0 14px;
+  color: #606371;
+}
+
+.fragpro .fp-key span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fragpro .fp-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.fragpro .fp-rowactions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.fragpro textarea {
+  width: 100%;
+  resize: vertical;
+  font-size: 12px;
+}
+
+/* Ranked candidates */
+.fragpro .fp-alternatives {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.fragpro .fp-candidate {
+  text-align: left;
+  border-radius: 8px;
+  padding: 7px 8px 3px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.fragpro .fp-candidate:hover:not(:disabled) {
+  box-shadow: 0 0 0 1px #b38bc0;
+}
+
+.fragpro .fp-selected {
+  border: 2px solid #7b2c91;
+  padding: 6px 7px 2px;
+}
+
+.fragpro .fp-rank {
+  font-size: 10px;
+  color: #635b70;
+}
+
+.fragpro .fp-thumbnail svg {
+  pointer-events: none;
+}
+
+.fragpro .fp-details {
+  border-top: 1px solid #eeeaf2;
+  padding-top: 8px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #777480;
+}
+
+.fragpro .fp-details summary {
+  font-weight: 500;
+}
+
+.fragpro code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  margin: 8px 0;
+}
+
+.fragpro .fp-bottom {
+  margin-top: 20px;
+}
+
+.fragpro .fp-save {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #777480;
+}
+
+/* Choosing junction bonds by hand */
+.fragpro .fp-manual-help {
+  font-size: 12px;
+  color: #7d365a;
+  background: #fff5f9;
+  padding: 9px 12px;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+.fragpro .fp-bond-hit {
+  stroke: transparent;
+  pointer-events: stroke;
+  cursor: pointer;
+  outline: none;
+}
+
+.fragpro .fp-bond-hit:hover,
+.fragpro .fp-bond-hit:focus {
+  stroke: #d9438d88;
+}
+
+.fragpro .fp-bond-picked {
+  stroke: #d9438dbb;
+}
+
+.fragpro [hidden] {
+  display: none !important;
+}
+
+/* Narrow windows: stack the two halves of a row */
+@media (max-width: 950px) {
+  .fragpro .fp-app {
+    padding: 14px 10px;
+  }
+
+  .fragpro .fp-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .fragpro .fp-right {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+  }
+
+  .fragpro .fp-alternatives {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fragpro .fp-inputs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .fragpro .fp-or {
+    text-align: center;
+  }
+}

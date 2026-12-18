@@ -1,0 +1,5 @@
+marimo==0.19.11
+anywidget==0.11.0
+numpy>=1.24,<2
+onnxruntime==1.23.2
+rdkit==2025.9.3

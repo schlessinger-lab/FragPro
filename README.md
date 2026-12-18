@@ -45,7 +45,7 @@ reviews and removing the app.
    (any capitalization) the review starts by itself; otherwise choose the
    column and click **Start / resume this CSV**.
 3. Rows are predicted in the background and shown ten to a page. For each
-   row the selected decomposition is drawn large, with the six best-scoring
+   row you will see the selected decomposition, with the six best-scoring
    candidates beside it. Click a candidate to select it, or use **Choose bonds
    manually** and click the warhead–linker bond followed by the linker–E3 bond.
 4. Approve rows one at a time, a page at a time, or all at once. **Approve all

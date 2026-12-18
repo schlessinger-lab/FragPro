@@ -1,11 +1,10 @@
 # FragPro
 
-FragPro labels the atoms of a PROTAC as warhead, linker or E3 ligase ligand,
+FragPro labels the atoms of a PROTAC as warhead, linker or E3 ligand,
 starting from the SMILES of the intact molecule. This repository contains the
 trained model and a small review app built around it. You load a CSV of
-PROTACs, look through the decompositions the model ranks highest for each row,
-correct any of them by clicking the two junction bonds yourself, and export the
-approved fragments.
+PROTACs, select your preferred decomposition or select the bonds yourself, then
+export the approved fragments.
 
 The app runs in your browser but the work is done by a Python process on your
 own computer. Molecules are not uploaded to a prediction service.
